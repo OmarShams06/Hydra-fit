@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nightroot Sweat Pants - DARK</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="product-page">
+    <div id="loader">
+    <h1 class="loader-logo">HYDRA</h1>
+    </div>
+    <div id="cart-popup" class="cart-notification">
+    <div class="notification-content">
+        <span class="check-icon">✓</span>
+        <p>Added to bag!</p>
+    </div>
+    <button type="button" class="small-btn" onclick="openCheckout()">Checkout</button>
+    </div>
+    <div class="promo-bar">FREE SHIPPING FOR ORDERS ABOVE 1800EGP!</div>
+
+    <nav class="nav-bar">
+        <ul class="nav-links">
+        <a href="index.html">Home</a>
+        <a href="#">Shop All</a>
+        <a href="#">Contact</a>
+        <a href="#">Athlete Application</a>
+        </ul>
+    </nav>
+
+    <main class="product-container">
+        <div class="product-gallery">
+            <img id="main-product-img" src="./H14-scaled.jpg" alt="Product Image">
+        </div>
+
+        <div class="product-details">
+            <h1 class="product-title">Blood Rose commpression [ Pink ]
+</h1>
+            <div class="price-container">
+                <span class="current-price">LE 550</span>
+                <span class="old-price">LE 750</span>
+            </div>
+            <p class="tax-note">Tax included.</p>
+
+            <div class="size-selector">
+                <p>Size: <span id="selected-size">S</span></p>
+                <div class="size-options">
+                    <button class="size-btn active">S</button>
+                    <button class="size-btn">M</button>
+                    <button class="size-btn">L</button>
+                    <button class="size-btn">XL</button>
+                </div>
+            </div>
+
+            <div class="quantity-selector">
+                <p>Quantity</p>
+                <div class="qty-controls">
+                    <button type="button" class="minus">-</button>
+                    <input type="number" id="qty-input" value="1" readonly>
+                    <button type="button" class="plus">+</button>
+                </div>
+            </div>
+
+            <div class="purchase-buttons">
+                <button class="btn-outline">Add to cart</button>
+                <div class="product-benefits">
+    <div class="benefit">
+        <span class="benefit-icon">🚚</span>
+        <p>Free Shipping</p>
+    </div>
+    <div class="benefit">
+        <span class="benefit-icon">🔄</span>
+        <p>14-Day Returns</p>
+    </div>
+
+    </div>
+                <a href="checkout.html" class="full-width-link" style="text-decoration: none;">
+                <button class="btn-filled btn-buy">Buy it now</button>
+                </a>
+            </div>
+
+            <ul class="product-features">
+                <li>Premium 330GSM 100% Egyptian Cotton</li>
+                <li>Distinctive Nightroot design</li>
+                <li>AdvanxedFlex™ 3.0 Print</li>
+            </ul>
+        </div>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>

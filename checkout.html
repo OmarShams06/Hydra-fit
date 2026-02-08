@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | IRON & AESTHETIC</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body class="checkout-page">
+
+    <div class="checkout-container">
+        <div class="checkout-form-section">
+            <h1 class="logo-small">HYDRA</h1>
+            
+            <form id="payment-form">
+                <section>
+                    <h3>Contact Information</h3>
+                    <input type="email" placeholder="Email" required>
+                </section>
+
+                <section>
+                    <h3>Shipping Address</h3>
+                    <div class="input-group">
+                        <input type="text" placeholder="First name" required>
+                        <input type="text" placeholder="Last name" required>
+                    </div>
+                    <input type="text" placeholder="Address" required>
+                    <input type="text" placeholder="City" required>
+                </section>
+
+                <section>
+                    <h3>Payment Method</h3>
+                    <div class="payment-options">
+                        <label class="payment-card active">
+                            <input type="radio" name="payment" value="card" checked>
+                            <span>Credit Card</span>
+                        </label>
+                        <label class="payment-card">
+                            <input type="radio" name="payment" value="cash">
+                            <span>Cash on Delivery</span>
+                        </label>
+                    </div>
+
+                    <div id="card-details" class="card-inputs">
+                        <input type="text" placeholder="Card number">
+                        <div class="input-group">
+                            <input type="text" placeholder="Expiration date (MM/YY)">
+                            <input type="text" placeholder="Security code (CVC)">
+                        </div>
+                    </div>
+                </section>
+
+                <button type="submit" class="btn-filled pay-btn">Complete Purchase</button>
+            </form>
+        </div>
+
+        <div class="checkout-summary">
+            <div class="summary-item">
+                <img src="./H14-scaled.jpg" alt="Pants">
+                <div class="item-info">
+                    <p class="item-name">Nightroot Sweat Pants</p>
+                    <p class="item-variant">Size: M</p>
+                </div>
+                <p class="item-price">LE 550</p>
+            </div>
+            
+            <div class="summary-totals">
+                <div class="line"><span>Subtotal</span><span>LE 550</span></div>
+                <div class="line"><span>Shipping</span><span>Free</span></div>
+                <hr>
+                <div class="line total"><span>Total</span><span>LE 550</span></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Simple script to toggle card details
+        const radioButtons = document.querySelectorAll('input[name="payment"]');
+        const cardDetails = document.getElementById('card-details');
+
+        radioButtons.forEach(radio => {
+            radio.addEventListener('change', () => {
+                if (radio.value === 'cash') {
+                    cardDetails.style.display = 'none';
+                } else {
+                    cardDetails.style.display = 'block';
+                }
+                // Toggle active style on labels
+                document.querySelectorAll('.payment-card').forEach(lbl => lbl.classList.remove('active'));
+                radio.parentElement.classList.add('active');
+            });
+        });
+    </script>
+</body>
+<script src="script.js"></script>
+</html>

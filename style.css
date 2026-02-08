@@ -1,0 +1,537 @@
+/* Variables */
+:root {
+    --black: #0a0a0a;
+    --dark-grey: #1a1a1a;
+    --neon-green: #43077a; /* Vibrant gym accent */
+    --white: #ffffff;
+    --transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--black);
+    color: var(--white);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+}
+
+/* --- Centered Navigation --- */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 30px 0;
+    z-index: 1000;
+    background: linear-gradient(to bottom, rgba(0,0,0,0.8), transparent);
+}
+
+.nav-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    list-style: none;
+    gap: 40px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--white);
+    text-transform: uppercase;
+    font-size: 0.8rem;
+    letter-spacing: 2px;
+    transition: var(--transition);
+}
+
+.nav-links a:hover {
+    color: var(--neon-green);
+}
+
+.logo a {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 1.5rem;
+    color: var(--neon-green) !important;
+}
+
+/* --- Hero Section & Animations --- */
+.hero {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('https://via.placeholder.com/1920x1080/000'); /* Replace with gym photo */
+    background-size: cover;
+    background-position: center;
+}
+
+.hero h1 {
+    font-family: 'Syncopate', sans-serif;
+    font-size: 5rem;
+    margin-bottom: 10px;
+}
+
+.btn-neon {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 15px 40px;
+    background: var(--neon-green);
+    color: var(--black);
+    font-weight: 700;
+    text-decoration: none;
+    text-transform: uppercase;
+    transition: var(--transition);
+}
+
+.btn-neon:hover {
+    box-shadow: 0 0 20px var(--neon-green);
+    transform: scale(1.05);
+}
+
+/* Animation Classes */
+.fade-up { animation: fadeUp 1s forwards; }
+.fade-up-delay { animation: fadeUp 1s 0.3s forwards; opacity: 0; }
+.fade-up-delay-2 { animation: fadeUp 1s 0.6s forwards; opacity: 0; }
+
+@keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* --- Product Grid & Image Hover --- */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 80px 20px;
+}
+
+.section-title h2 {
+    text-align: center;
+    text-transform: uppercase;
+    font-family: 'Syncopate', sans-serif;
+    margin-bottom: 40px;
+    font-size: 2rem;
+}
+
+.product-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.product-card {
+    cursor: pointer;
+}
+
+.product-image {
+    position: relative;
+    width: 100%;
+    height: 450px;
+    overflow: hidden;
+    background: var(--dark-grey);
+}
+
+.product-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: var(--transition);
+}
+
+/* Image Swap Effect */
+.img-hover {
+    opacity: 0;
+    transform: scale(1.1); /* Slight zoom for the second photo */
+}
+
+.product-card:hover .img-main {
+    opacity: 0;
+}
+
+.product-card:hover .img-hover {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.product-info {
+    padding: 20px 0;
+}
+
+.product-info h3 {
+    font-size: 1rem;
+    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.product-info p {
+    color: var(--neon-green);
+    font-weight: 600;
+}
+
+/* Mobile Responsive Nav */
+@media (max-width: 768px) {
+    .nav-links { gap: 15px; }
+    .nav-links a { font-size: 0.6rem; }
+    .hero h1 { font-size: 2.5rem; }
+}
+/* Product Page Layout */
+.product-page { background-color: #000; color: #fff; }
+
+.promo-bar {
+    background: #43077a;
+    text-align: center;
+    padding: 10px;
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    border-bottom: 1px solid #222;
+}
+
+.nav-simple {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+}
+
+.product-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Split screen 50/50 */
+    gap: 50px;
+    padding: 40px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+.product-gallery img {
+    width: 100%;
+    border-radius: 4px;
+}
+
+/* Typography & Price */
+.product-title { font-size: 2rem; margin-bottom: 10px; }
+.current-price { font-size: 1.5rem; font-weight: bold; }
+.old-price { text-decoration: line-through; color: #666; margin-left: 10px; }
+.tax-note { color: #888; font-size: 0.8rem; margin-top: 5px; }
+
+/* Selectors */
+.size-options { display: flex; gap: 10px; margin-top: 10px; }
+.size-btn {
+    background: none;
+    border: 1px solid #444;
+    color: white;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    min-width: 50px;
+}
+.size-btn.active { background: #222; border-color: #fff; color: #000;      /* Black text when selected */  }
+
+.qty-controls {
+    display: inline-flex;
+    border: 1px solid #444;
+    margin-top: 10px;
+}
+.qty-controls button:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--neon-green);}
+
+.qty-controls input {
+    width: 50px;
+    background: none;
+    border: none;
+    color: white;
+    text-align: center;
+}
+.qty-controls button {
+    background: none;
+    border: none;
+    color: white;
+    padding: 10px 15px;
+    cursor: pointer;
+}
+input[type=number]::-webkit-inner-spin-button, 
+input[type=number]::-webkit-outer-spin-button { 
+    -webkit-appearance: none; 
+    margin: 0; 
+}
+
+/* Action Buttons */
+.purchase-buttons { display: flex; flex-direction: column; gap: 15px; margin-top: 30px; }
+.btn-outline {
+    background: none;
+    border: 1px solid #fff;
+    color: #fff;
+    padding: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+}
+.btn-filled {
+    background: #fff;
+    border: none;
+    color: #000;
+    padding: 15px;
+    text-transform: uppercase;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.product-features { margin-top: 30px; color: #aaa; font-size: 0.9rem; line-height: 1.8; }
+
+.size-btn {
+    background: transparent;
+    border: 1px solid #444;
+    color: #fff;
+    padding: 10px 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/* Hover state: Only happens when mouse is over it */
+.size-btn:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: #888;
+}
+
+/* ACTIVE state: This is the "Trigged" color. 
+   Using !important ensures it overrides everything else. */
+.size-btn.active {
+    background-color: #fff !important;
+    color: #000 !important;
+    border-color: #fff !important;
+}
+/* --- Add to Cart Popup --- */
+.cart-notification {
+    position: fixed;
+    top: -100px; /* Hidden above the screen */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 95%;
+    max-width: 450px;
+    background: #111; /* Dark background to match Nightroot */
+    border: 1px solid #333;
+    padding: 12px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 10000; /* Stays above everything */
+    border-radius: 0 0 12px 12px; /* Rounded bottom corners */
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: top 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); /* Slight "bounce" effect */
+}
+
+/* When this class is added via JS, the popup slides down */
+.cart-notification.show {
+    top: 0;
+}
+
+.notification-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.check-icon {
+    color: #43077a;  /* Using the neon accent for the checkmark */
+    font-weight: bold;
+}
+
+.notification-content p {
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.small-btn {
+    background-color: #43077a !important; /* Your Neon Green */
+    color: #000 !important;            /* Black text for contrast */
+    border: none;
+    border-radius: 4px;
+    padding: 8px 20px !important;
+    font-weight: 700;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    
+}
+.small-btn:hover {
+    background-color: #fff !important; /* Turns white on hover */
+    transform: scale(1.05);             /* Slightly grows */
+    box-shadow: #43077a; /* Neon glow */
+}
+/* Responsive */
+@media (max-width: 900px) {
+    .product-container { grid-template-columns: 1fr; }
+}
+/* --- Checkout Specific Styles --- */
+.checkout-page { background-color: #000; color: #fff; padding: 0; }
+
+.checkout-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    min-height: 100vh;
+}
+
+.checkout-form-section {
+    padding: 60px 10%;
+    border-right: 1px solid #222;
+}
+
+.checkout-summary {
+    padding: 60px 10%;
+    background-color: #0a0a0a;
+}
+
+.logo-small { font-family: 'Inter', sans-serif; font-weight: 700; margin-bottom: 40px; }
+
+section { margin-bottom: 30px; }
+section h3 { margin-bottom: 15px; font-size: 1.1rem; }
+
+input {
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 4px;
+    color: #fff;
+}
+
+.input-group { display: flex; gap: 10px; }
+
+/* Payment Selection */
+.payment-options { display: flex; flex-direction: column; gap: 10px; margin-bottom: 15px; }
+.payment-card {
+    padding: 15px;
+    border: 1px solid #333;
+    border-radius: 4px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.payment-card.active { border-color: #43077a; background: #111; }
+
+.pay-btn { width: 100%; padding: 20px !important; margin-top: 20px; }
+
+/* Summary Items */
+.summary-item { display: flex; gap: 15px; align-items: center; margin-bottom: 30px; }
+.summary-item img { width: 80px; height: 100px; object-fit: cover; border-radius: 4px; }
+.line { display: flex; justify-content: space-between; margin-bottom: 10px; color: #aaa; }
+.line.total { color: #fff; font-size: 1.2rem; font-weight: bold; }
+
+@media (max-width: 900px) {
+    .checkout-container { grid-template-columns: 1fr; }
+    .checkout-summary { order: -1; padding: 40px 10%; }
+}
+#loader {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 99999;
+    transition: opacity 0.8s ease, visibility 0.8s;
+}
+
+.loader-logo {
+    color: #43077a;
+    font-family: 'Syncopate', sans-serif;
+    font-size: 3rem;
+    letter-spacing: 10px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    0% { opacity: 0.5; transform: scale(0.95); }
+    50% { opacity: 1; transform: scale(1); }
+    100% { opacity: 0.5; transform: scale(0.95); }
+}
+
+/* This class will be added by JS to hide the loader */
+.loader-hidden {
+    opacity: 0;
+    visibility: hidden;
+}
+/* This targets the main image on the product page */
+#main-product-img {
+    transition: filter 0.4s ease, transform 0.4s ease;
+    cursor: zoom-in;
+}
+
+/* When you hover over the product image */
+#main-product-img:hover {
+    /* Creating the #43077a glow */
+    filter: drop-shadow(0 0 15px rgba(67, 7, 122, 0.8));
+    transform: scale(1.02); /* Very slight zoom for a premium feel */
+}
+
+/* Also adding it to your product cards on the Home Page */
+.product-card:hover .img-main {
+    filter: drop-shadow(0 0 20px rgba(67, 7, 122, 0.6));
+}
+.product-benefits {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 40px;
+    padding-top: 20px;
+    border-top: 1px solid #222;
+}
+
+.benefit {
+    text-align: center;
+    flex: 1;
+}
+
+.benefit-icon {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 8px;
+    /* This adds a soft purple glow to the emojis */
+    text-shadow: 0 0 10px rgba(67, 7, 122, 0.6);
+}
+
+.benefit p {
+    font-size: 0.75rem;
+    color: #aaa;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+/* This ensures the link around the button doesn't shrink it */
+.full-width-link {
+    display: block;
+    width: 100%;
+    text-decoration: none;
+    margin-top: 15px; /* Adds space between the two buttons */
+}
+
+/* Styling the Buy It Now button specifically */
+.btn-buy {
+    width: 100% !important; /* Forces it to match Add to Cart width */
+    padding: 15px 0 !important;
+    background-color: #43077a !important; /* Your signature purple */
+    color: white !important;
+    border: none;
+    font-weight: 600;
+    letter-spacing: 1px;
+    cursor: pointer;
+    transition: transform 0.2s ease, background-color 0.3s ease;
+}
+
+/* Hover effect to make it feel premium */
+.btn-buy:hover {
+    background-color: #5a0ca3 !important; /* A slightly lighter purple on hover */
+    transform: translateY(-2px); /* Lifts up slightly */
+    box-shadow: 0 5px 15px rgba(67, 7, 122, 0.4); /* Purple glow */
+}
